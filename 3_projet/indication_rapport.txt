@@ -1,0 +1,3 @@
+dans le rapport parler:
+
+- convergence qr, bidiagonale
