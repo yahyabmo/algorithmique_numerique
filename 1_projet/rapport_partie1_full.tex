@@ -1,0 +1,159 @@
+\documentclass{article}
+
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{./img/}}
+
+%%%%%%%%%%%%%%%% Lengths %%%%%%%%%%%%%%%%
+\setlength{\textwidth}{15.5cm}
+\setlength{\evensidemargin}{0.5cm}
+\setlength{\oddsidemargin}{0.5cm}
+
+%%%%%%%%%%%%%%%% Variables %%%%%%%%%%%%%%%%
+\def\projet{1}
+\def\titre{Méthodes de calcul numérique / Limites de la machine}
+\def\groupe{4}
+\def\equipe{1}
+\def\responsible{Cécile Barrat}
+\def\secretary{Yahya Bel Hajjam}
+\def\others{\begin{tabular}{l}Antonin Cochon,\\ Sohayb El Yaktini,\\ Noe Offredo\\\end{tabular}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%% Header %%%%%%%%%%%%%%%%
+\noindent\begin{minipage}{0.98\textwidth}
+  \vskip 0mm
+  \noindent
+  { \begin{tabular}{p{7.5cm}}
+      {\bfseries \sffamily
+        Projet \projet} \\ 
+      {\itshape \titre}
+    \end{tabular}}
+  \hfill 
+  \fbox{\begin{tabular}{l}
+      {~\hfill \bfseries \sffamily Groupe \groupe\ - Equipe \equipe
+        \hfill~} \\[2mm] 
+      Responsable : \responsible \\
+      Secrétaire : \secretary \\
+      Codeurs : \others
+    \end{tabular}}
+  \vskip 4mm ~
+
+  ~~~\parbox{0.95\textwidth}{\small \textit{Résumé~:} \sffamily
+    Ce projet consiste à évaluer les problèmes qui peuvent
+    apparaître lors de l’utilisation d’opérations élémentaires,
+    voire d’algorithmes plus poussés, sur des nombres flottants.
+    La première partie simule la représentation machine des flottants
+    afin d'évaluer l'erreur relative de l'addition et de la multiplication machine,
+    tandis que la seconde partie consiste à implémenter des algorithmes plus poussés
+    sur les flottants et à évaluer leur pertinence compte tenu des erreurs relatives. }
+  \vskip 1mm ~
+\end{minipage}
+
+%%%%%%%%%%%%%%%% Main part %%%%%%%%%%%%%%%%
+
+\tableofcontents
+
+\section{Représentation des nombres en machine}
+Le but de cette partie est de simuler la réprésentation machine approximative des réels et de mesurer l'erreur commise 
+lorsque nous les approximons. 
+Pour cela nous allons simuler des flottants avec une précision très faible et 
+effectuer des calculs sur ces flottants.
+Ensuite nous allons faire ces même calculs sur des flottants ayant une précision plus éléves
+et comparer les résultats obtenus.
+
+\subsection{Simulation des flottants de faible précision}
+Pour simuler ces flottants, nous avons utilisé la méthode de la représentation décimale réduite. 
+C'est à dire que nous allons arrondir chaque réel dont la représentation décimale dépasse un certain nombres de chiffres.
+Dans le cadre de ce projet nous avons choisie arbitrairement d'avoir des nombres à 4 décimales.
+Afin de garantir que le résultat de l'addition et de la multiplication conserve le meme nombre de décimales,
+ nous avons du nous même implémenter les fonctions add\_mach et mul\_mach.
+Celles-ci effectuent simplement un arrondi sur les sommes et les produits.
+
+\subsection{Mesure de l'erreur}
+Nous avons implémenté les fonctions qui résolvent les problèmes suivants.
+
+
+
+
+\subsection{Erreur relative de l'additon}
+
+Maintenant que le calcul de l'erreur relative de l'addition a été implémenté, nous allons pouvoir l'analyser.
+Dans ce but nous allons générer puis analyser des graphes représentant les erreurs relatives.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x5_y-20to20_p4_no_zoom.png}
+    \caption{L'erreur relative de l'addition machine de x et y selon y allant de -20 à 20 pour x = 5 et p = 4}
+    \label{fig:add_global}
+  \end{figure}
+\end{center}
+
+La figure \ref{fig:add_global} nous apprend que l'erreur relative de l'addition machine a un maximum bien défini en $y = -5 = -x$.
+Celui ci atteint la valeur $1$, cela traduit le fait que 2 nombre réels très proche peuvent avoir la même représentation machine alors qu'ils sont différent.
+Dans ce cas là la différence machine sera nulle contrairement à la différence réelle, cela représente une perte d'information capitale d'où l'erreur relative massive.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x5_y-200to200_p4_vertical_zoom.png}
+    \caption{L'erreur relative de l'addition machine de x et y selon y allant de -200 à 200 pour x = 5 et p = 4, avec un zoom vertical}
+    \label{fig:add_vertical}
+  \end{figure}
+\end{center}
+
+Si nous nous intéressons maintenant à l'erreur relative en dehors cette situation, on remarquera sur la figure \ref{fig:add_vertical} qu'elle est de l'ordre de $10^{-p}$.
+Ceci est coherent avec notre representation machine sur p décimales et son nombre limité de valeurs représentables.
+De plus nous remarquons qu'il y a l'aire d'avoir des changements importants d'erreurs relatives aux alentours de $-105$ et $95$.
+Cela s'explique du fait que $5 + -105 = -100$ et $95 + 5 = 100$ correspondent à des valeurs charnières où la somme machine change d'exposant.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x5_y-200to200_p4_horizontal_zoom.png}
+    \caption{L'erreur relative de l'addition machine de x et y selon y allant de -200 à 200 pour x = 5 et p = 4, avec un zoom vertical et horizontal}
+    \label{fig:add_horizontal}
+  \end{figure}
+\end{center}
+
+Enfin la figure \ref{fig:add_horizontal} montre que si l'on zoome horizontallement sur le graphe, celui prend la forme localement d'une fréquence, avec une erreur relative nulle si on est dans un cas où la valeur $x + y$ mathématique est directement représentable par un flottant machine.
+
+\subsection{Erreur relative de la multiplication}
+
+On effectue la même démarche que pour l'addition.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x2_y-2000to2000_p4_no_zoom.png
+}
+    \caption{L'erreur relative de la multiplication machine de x et y selon y allant de -2000 à 2000 pour x = 2 et p = 4}
+    \label{fig:mul_global}
+  \end{figure}
+\end{center}
+
+Ce qui marquant dans la figure \ref{fig:mul_global} est qu'il n'y a pas de de maximum écrasant le reste de la courbe.
+Sinon nous retrouvons plusieurs caractéristiques vues précédemment:
+\begin{itemize}
+\item{Une erreur relative d'ordre de grandeur $10^{-p}$.}.
+\item{Des changement d'erreur relative importants lorsque $x * y$ change d'exposant.}
+\item{Une erreur relative nulle si on est dans un cas où la valeur $x * y$ mathématique est directement représentable par un flottant machine. (Cf figure \ref{fig:mul_horizontal})}
+\end{itemize}
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x2_y-2000to2000_p4_horizontal_zoom.png}
+    \caption{L'erreur relative de la multiplication machine de x et y selon y allant de -2000 à 2000 pour x = 2 et p = 4, avec un zoom horizontal}
+    \label{fig:mul_horizontal}
+  \end{figure}
+\end{center}
+
+
+
+
+
+
+\end{document}

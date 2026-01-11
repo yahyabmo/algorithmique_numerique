@@ -1,0 +1,18 @@
+questions des Algorithmes CORDIC:
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+I - Quelle est la représentation des nombres utilisés sur une calculatrice ? Quels avantages et inconvénients pouvez-vous voir à ce genre de représentation ?
+
+
+les nombres sont representés sous la forme suivante :
+(1+1)^n0*(1+1/10)^n1*...*(1+1/10^6)^n6*(1+eps)
+
+les avantages de cettes représentation sont :
+-très pratique, par exemple on peut calculer ln(x) pour tout x réel il suffit de trouver n tq x*10**(-n) est dans [1, 10[ et calculer ln(x)=ln(x⋅10−n)+n⋅ln(10) et ensuite calculer ln(x⋅10−n) à l'aide la representation déja enoncé et le reste des calculs est simple et complexité raisonable.
+-il se base sur des éléments précalculés (par exemple pour calculer ln(x) il suffit de connaitre [ln(2),   ln(1.1),   ln(1.01),   ..., ln(1.000001)] ).
+
+les inconvenients:
+-Erreur important sur la valeur de x  ((1+1)^n0*(1+1/10)^n1*...*(1+1/10^6)^n6*eps).
+-uen complexité supplémentaire pour determiner n tq x*10**(-n) dans [1, 10[.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++

@@ -1,0 +1,89 @@
+\documentclass{article}
+
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+
+%%%%%%%%%%%%%%%% Lengths %%%%%%%%%%%%%%%%
+\setlength{\textwidth}{15.5cm}
+\setlength{\evensidemargin}{0.5cm}
+\setlength{\oddsidemargin}{0.5cm}
+
+%%%%%%%%%%%%%%%% Variables %%%%%%%%%%%%%%%%
+\def\projet{1}
+\def\titre{Méthodes de calcul numérique / Limites de la machine}
+\def\groupe{4}
+\def\equipe{1}
+\def\responsible{Cécile Barrat}
+\def\secretary{Yahya Bel Hajjam}
+\def\others{\begin{tabular}{l}Antonin Cochon,\\ Sohayb El Yaktini,\\ Noe Offredo\\\end{tabular}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%% Header %%%%%%%%%%%%%%%%
+\noindent\begin{minipage}{0.98\textwidth}
+  \vskip 0mm
+  \noindent
+  { \begin{tabular}{p{7.5cm}}
+      {\bfseries \sffamily
+        Projet \projet} \\ 
+      {\itshape \titre}
+    \end{tabular}}
+  \hfill 
+  \fbox{\begin{tabular}{l}
+      {~\hfill \bfseries \sffamily Groupe \groupe\ - Equipe \equipe
+        \hfill~} \\[2mm] 
+      Responsable : \responsible \\
+      Secrétaire : \secretary \\
+      Codeurs : \others
+    \end{tabular}}
+  \vskip 4mm ~
+
+  ~~~\parbox{0.95\textwidth}{\small \textit{Résumé~:} \sffamily
+    Ce projet consiste à évaluer les problèmes qui peuvent
+    apparaître lors de l’utilisation d’opérations élémentaires,
+    voire d’algorithmes plus poussés, sur des nombres flottants.
+    La première partie simule la représentation machine des flottants
+    afin d'évaluer l'erreur relative de l'addition et de la multiplication machine,
+    tandis que la seconde partie consiste à implémenter des algorithmes plus poussés
+    sur les flottants et à évaluer leur pertinence compte tenu des erreurs relatives. }
+  \vskip 1mm ~
+\end{minipage}
+
+%%%%%%%%%%%%%%%% Main part %%%%%%%%%%%%%%%%
+
+\tableofcontents
+
+\section{Représentation des nombres en machine}
+Le but de cette partie est de simuler la réprésentation machine approximative des réels et de mesurer l'erreur commise 
+lorsque nous les approximons. 
+Pour cela nous allons simuler des flottants avec une précision très faible et 
+effectuer des calculs sur ces flottants.
+Ensuite nous allons faire ces même calculs sur des flottants ayant une précision plus éléves
+et comparer les résultats obtenus.
+
+\subsection{simulation des flottants de faible précision}
+Pour simuler ces flottants, nous avons utilisé la méthode de la représentation décimale réduite. 
+C'est à dire que nous allons arrondir chaque réel dont la représentation décimale dépasse un certain nombres de chiffres.
+Dans le cadre de ce projet nous avons choisie arbitrairement d'avoir des nombres à 4 décimales.
+Afin de garantir que le résultat de l'addition et de la multiplication conserve le meme nombre de décimales,
+ nous avons du nous même implémenter les fonctions add\_mach et mul\_mach.
+Celles-ci effectuent simplement un arrondi sur les sommes et les produits.
+
+\subsection{Mesure de l'erreur}
+Nous avons implémenté les fonctions qui résolvent les problèmes suivants.
+
+
+
+
+\subsection{Résultats}
+
+On remarque que l'ordre de grandeur de l'incertitude relative semble être de $10^{-p}$.
+Losque l'une des valeurs existe dans notre représentation on voit que son erreur relative est de $0$.
+
+
+
+
+
+
+
+\end{document}

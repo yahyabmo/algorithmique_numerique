@@ -1,0 +1,289 @@
+\documentclass{article}
+
+
+\usepackage{float}
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amssymb}
+\graphicspath{{./img/}}
+
+%%%%%%%%%%%%%%%% Lengths %%%%%%%%%%%%%%%%
+\setlength{\textwidth}{15.5cm}
+\setlength{\evensidemargin}{0.5cm}
+\setlength{\oddsidemargin}{0.5cm}
+
+%%%%%%%%%%%%%%%% Variables %%%%%%%%%%%%%%%%
+\def\projet{1}
+\def\titre{Méthodes de calcul numérique / Limites de la machine}
+\def\groupe{4}
+\def\equipe{1}
+\def\responsible{Cécile Barrat}
+\def\secretary{Yahya Bel Hajjam}
+\def\others{\begin{tabular}{l}Antonin Cochon,\\ Sohayb El Yaktini,\\ Noe Offredo\\\end{tabular}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%% Header %%%%%%%%%%%%%%%%
+\noindent\begin{minipage}{0.98\textwidth}
+  \vskip 0mm
+  \noindent
+  { \begin{tabular}{p{7.5cm}}
+      {\bfseries \sffamily
+        Projet \projet} \\ 
+      {\itshape \titre}
+    \end{tabular}}
+  \hfill 
+  \fbox{\begin{tabular}{l}
+      {~\hfill \bfseries \sffamily Groupe \groupe\ - Equipe \equipe
+        \hfill~} \\[2mm] 
+      Responsable : \responsible \\
+      Secrétaire : \secretary \\
+      Codeurs : \others
+    \end{tabular}}
+  \vskip 4mm ~
+
+  ~\parbox{0.95\textwidth}{\small \textit{Résumé~:} \sffamily
+    Ce projet consiste à évaluer les problèmes qui peuvent
+    apparaître lors de l’utilisation d’opérations élémentaires,
+    voire d’algorithmes plus poussés, sur des nombres flottants.
+    La première partie simule la représentation machine des flottants
+    afin d'évaluer l'erreur relative de l'addition et de la multiplication machine,
+    tandis que la seconde partie consiste à implémenter des algorithmes plus poussés
+    sur les flottants et à évaluer leur pertinence compte tenu des erreurs relatives. }
+  \vskip 1mm ~
+\end{minipage}
+
+%%%%%%%%%%%%%%%% Main part %%%%%%%%%%%%%%%%
+
+\tableofcontents
+
+\section{Représentation des nombres en machine}
+Le but de cette partie est de simuler la représentation machine approximative des réels et de mesurer l'erreur commise 
+lorsque nous les approximons. 
+Pour cela, nous allons simuler des flottants avec une précision très faible et 
+effectuer des calculs sur ces flottants.
+Ensuite nous allons faire ces même calculs sur des flottants ayant une précision plus éléves
+et comparer les résultats obtenus.
+
+\subsection{Simulation des flottants de faible précision}
+Pour simuler ces flottants, nous avons utilisé la méthode de la représentation décimale réduite. 
+C'est à dire que nous allons arrondir chaque réel dont la représentation décimale dépasse un certain nombres de chiffres.
+Dans le cadre de ce projet nous avons choisi arbitrairement d'avoir des nombres à 4 décimales.
+Afin de garantir que le résultat de l'addition et de la multiplication conserve le meme nombre de décimales,
+ nous avons du nous même implémenter les fonctions add\_mach et mul\_mach.
+Celles-ci effectuent simplement un arrondi sur les sommes et les produits.
+
+\subsection{Mesure de l'erreur}
+Pour calculer les erreurs relatives nous utilisons ces formules :
+
+Pour l'addition :
+\[\delta_{s}(x,y)= \frac{\left | \underset{(r\acute{e}el)}{(x+y)}-\underset{(machine)}{(x+y)}\right |}{\left | \underset{(r\acute{e}el)}{(x+y)}\right |} \]
+
+Pour la multiplication :
+\[\delta_{s}(x,y)= \frac{\left | \underset{(r\acute{e}el)}{(x*y)}-\underset{(machine)}{(x*y)}\right |}{\left | \underset{(r\acute{e}el)}{(x*y)}\right |} \]
+
+Comme expliqué précédemment nous ne pouvons pas calculer la valeur réelle des nombres, par conséquent nous utilisons des valeurs de flottants plus précise pour les valeurs réels et moins précise pour les valeurs machines.
+\`A partir de ces formules, on implémente les fonctions add\_rel\_error et mul\_rel\_error que nous testons ensuite sur différentes valeurs.
+
+
+\subsection{Erreur relative de l'additon}
+
+Maintenant que le calcul de l'erreur relative de l'addition a été implémenté, nous allons pouvoir l'analyser.
+Dans ce but nous allons générer puis analyser des graphes représentant les erreurs relatives.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x5_y-20to20_p4_no_zoom.png}
+    \caption{L'erreur relative de l'addition machine de x et y selon y allant de -20 à 20 pour x = 5 et p = 4}
+    \label{fig:add_global}
+  \end{figure}
+\end{center}
+
+La figure \ref{fig:add_global} nous apprend que l'erreur relative de l'addition machine a un maximum bien défini en $y = -5 = -x$.
+Celui ci atteint la valeur $1$, cela traduit le fait que 2 nombre réels très proche peuvent avoir la même représentation machine alors qu'ils sont différent.
+Dans ce cas là la différence machine sera nulle contrairement à la différence réelle, cela représente une perte d'information capitale d'où l'erreur relative massive.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x5_y-200to200_p4_vertical_zoom.png}
+    \caption{L'erreur relative de l'addition machine de x et y selon y allant de -200 à 200 pour x = 5 et p = 4, avec un zoom vertical}
+    \label{fig:add_vertical}
+  \end{figure}
+\end{center}
+
+Si nous nous intéressons maintenant à l'erreur relative en dehors de cette situation, on remarquera sur la figure \ref{fig:add_vertical} qu'elle est de l'ordre de $10^{-p}$.
+Ceci est coherent avec notre repéesentation machine sur p décimales et son nombre limité de valeurs représentables.
+De plus nous remarquons qu'il semble y avoir des changements importants d'erreurs relatives aux alentours de $-105$ et $95$.
+Cela s'explique du fait que $5 + -105 = -100$ et $95 + 5 = 100$ correspondent à des valeurs charnières où la somme machine change d'exposant.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x5_y-200to200_p4_horizontal_zoom.png}
+    \caption{L'erreur relative de l'addition machine de x et y selon y allant de -200 à 200 pour x = 5 et p = 4, avec un zoom vertical et horizontal}
+    \label{fig:add_horizontal}
+  \end{figure}
+\end{center}
+
+Enfin la figure \ref{fig:add_horizontal} montre que si l'on zoome horizontallement sur le graphe, celui-ci prend la forme localement d'une fréquence, avec une erreur relative nulle si on est dans un cas où la valeur $x + y$ mathématique est directement représentable par un flottant machine.
+
+\subsection{Erreur relative de la multiplication}
+
+On effectue la même démarche que pour l'addition.
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x2_y-2000to2000_p4_no_zoom.png
+}
+    \caption{L'erreur relative de la multiplication machine de x et y selon y allant de -2000 à 2000 pour x = 2 et p = 4}
+    \label{fig:mul_global}
+  \end{figure}
+\end{center}
+\newpage
+Ce qui est marquant dans la figure \ref{fig:mul_global} est qu'il n'y a pas de maximum écrasant le reste de la courbe.
+Sinon nous retrouvons plusieurs caractéristiques vues précédemment:
+\begin{itemize}
+\item{Une erreur relative d'ordre de grandeur $10^{-p}$.}.
+\item{Des changement d'erreur relative importants lorsque $x * y$ change d'exposant.}
+\item{Une erreur relative nulle si on est dans un cas où la valeur $x * y$ mathématique est directement représentable par un flottant machine. (Cf figure \ref{fig:mul_horizontal})}
+\end{itemize}
+
+\begin{center}
+  \begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figure_x2_y-2000to2000_p4_horizontal_zoom.png}
+    \caption{L'erreur relative de la multiplication machine de x et y selon y allant de -2000 à 2000 pour x = 2 et p = 4, avec un zoom horizontal}
+    \label{fig:mul_horizontal}
+  \end{figure}
+\end{center}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%% PARTIE 2 %%%%%%%%%%%%%%%%%%%%%
+
+
+
+\section{Partie 2}
+
+
+\subsection{Logarithme népérien de 2} \label{sec:log}
+
+Afin de calculer une valeur approchée de log(2) sur p décimales en utilisant le développement en série, on doit trouver en quel endroit on doit arrêter la série. Premièrement la série qui converge vers log(2) est une série alternée dont le terme général est strictement décroissant et converge vers 0. On remarque donc que à partir d'un certain rang, l'addition d'un terme ne vas pas modifier la somme sur p décimales. c'est dire que le les premiers p-1 termes ne seront pas changés en additionnant.
+
+Le calcul dans la fonction log\_2\_sur(p) se fait par une boucle qui vérifie à chaque 
+itération si l'élément ajouté dépasse ou non la précision p.\\
+
+
+Pour l'erreur relative sur le résultat, elle prend en paramètre la valeur de la  précision p.\\
+
+\[
+\text{erreur\_finale} = \frac{\left| \ (log(2)) - (somme\_finale) \right | }{\left| \ (log(2)) \right | }
+\]
+La fonction doit donc retourner le résultat obtenu, l'erreur relative sur ce résultat, ainsi que deux tableaux, le premier contient les erreurs relatives sur la somme obtenue après chaque itération, et le deuxième contient les sommes elles même.
+
+les deux figures \ref{image 1} et \ref{image 2} montrent la somme et l'erreur en chaque itération, et la somme et l'erreur finales.
+
+
+\begin{figure}[H]
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image_1.png}
+        \caption{Convergence de la somme avec p=1}
+        \label{image 1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.42\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{image_2.png}
+        \caption{Convergence de l'erreur avec p=4}
+        \label{image 2}
+    \end{minipage}
+
+\end{figure}
+
+\subsection{Algorithmes CORDIC}
+\subsubsection{représentation des nombres sur une calculatric}
+Sur une calculatrice, les nombres sont représentés en BCD (Binary-Coded Decimal), Voici les éléments de cette représentation :
+
+\begin{itemize}
+    \item \textbf{Mantisse} : Composée de 13 chiffres décimaux, chaque chiffre est codé sur 4 bits .
+    \item \textbf{Exposant} : Une puissance de 10, qui est généralement signée. pour pouvoir représenter des nombres très grands ou très petits.
+    \item \textbf{Signe} : Un bit pour indiquer le signe du nombre. 
+\end{itemize}
+
+\paragraph{Avantages:}
+\begin{itemize}
+    \item \textbf{Précision} : il y a pas d'erreurs d'arrondi comme la représentation en virgule flottante (par exemple avec la norme IEEE 754 certains décimaux comme 0,1 ne peuvent pas être représentés) 
+    \item \textbf{Affichage facile} : car la conversion du binaire en décimale est simple pour cette representation BCD.
+\end{itemize}
+
+\paragraph{Inconvénients:}
+\begin{itemize}
+    \item \textbf{Utilisation de mémoire} : Le BCD nécessite plus de bits (4 par chiffre), ce qui entraîne à un gaspillage de mémoire.
+    \item \textbf{Calculs plus lents} : Les opérations comme la multiplication et la division sont plus lentes qu'en binaire classique, par exemple pour une multiplication (ou division) par 10**n est equivalent à un décalage de 4*n chiffres binaires.
+\end{itemize}
+
+\subsubsection{Technique générale des algorithmes CORDIC}
+La technique générale utilisée pour réaliser ces algorithmes consiste à décomposer soit x, soit la fonction qu'on veut calculer, et ensuite utiliser cette décomposition pour calculer la fonction pour des entrées réelles quelconques en utilisant un nombre fini de valeurs déjà stockés.
+\paragraph{Exemple de la fonction logarithme népérien (ln):} 
+pour clarifier cette méthode prenons l'exemple de la fonction ln, pour calculer cette fonction pour un x appartenant a l'intervalle [1, 10[, on utilise une decomposition spéciale de x sous la forme suivante :
+\[
+x = (1+1)^{n_0} \cdot (1+\frac{1}{10})^{n_1} \cdots (1+\frac{1}{10^6})^{n_6} \cdot (1+\varepsilon),
+\]
+\[
+\text{avec } n_k \in \mathbb{N}, \quad \varepsilon \in \mathbb{R}, \quad x > 0.
+\]
+
+et ensuite on peut facilement trouver la valeur de ln(x):
+\[
+\ln(x) = \ln \left( (1+1)^{n_0} \cdot (1+\frac{1}{10})^{n_1} \cdots (1+\frac{1}{10^6})^{n_6} \cdot (1+\varepsilon) \right)
+\]
+\[
+= n_0 \ln(2) + n_1 \ln\left(1+\frac{1}{10}\right) + \cdots + n_6 \ln\left(1+\frac{1}{10^6}\right) + \ln(1+\varepsilon).
+\]
+
+et les valeurs [ln(2),   ln(1.1),   ln(1.01),   ..., ln(1.000001)], sont deja stockées dans un tableau.
+
+pour un \(x > 0\) quelconque, l'idée de ce calcul est très simple: il consiste à écrire x sous la forme:
+\[
+x \cdot 10^{-n} \cdot 10^{n}, \quad n \in \mathbb{N}, \quad x \cdot 10^{-n} \in [1, 10[
+\] \\
+
+
+
+
+\textbf{Les bénéfices de cette méthode pour une calculatrice:} \\
+
+Pour effectuer le calcul en utilisant cette méthode, il suffit d'appliquer un certain nombre d'additions et de multiplications sur des valeurs prédéterminées, ce qui rend le calcul beaucoup moins complexe. Cette méthode sera donc très efficace pour la calculatrice, sachant qu'elle contient des ressources limitées, autrement dit, si la calculatrice utilise cette méthode, sa mémoire doit contenir avant chaque calcul les valeurs qu'elle va utiliser.
+
+
+
+\subsubsection{Performance des algorithmes CORDIC}
+
+D'après le paragraphe précédant on remarque que la méthode des algorithmes CORDIC est très optimale, et ne demande pas beaucoup de ressources. Pour montrer cette puissance on va comparer un des algorithmes CORDIC avec un calcul normal. Prenons par exemple le calcul de la valeur log(2), on va comparer le calcul de cette valeur avec le calcul en utilisant la méthode de l'algorithme de CORDIC qui calcule le logarithme. \\
+
+D'après la partie 2.1 on remarque que pour calculer log(2) avec une precision de 4 on doit effectuer environ 100000 iterations. Mais avec l'algorithme CORDIC il suffit d'effectuer une et une seule itération qui ajoute le premier element du tableau deja calculé qui est log(2).\\
+
+
+
+\[
+\log2\_{\text{sur}}(4) \rightarrow 100000 \text{ iterations}
+\]
+
+\[
+\text{LN}(2,4) \rightarrow 1 \text{ iteration}
+\]
+
+
+
+
+
+
+\end{document}
