@@ -43,7 +43,7 @@ Ce dépôt regroupe les projets réalisés dans le cadre du module **IS104 – A
 
 ---
 
-Ce dépôt est maintenu par **Sohayb**, étudiant en cycle ingénieur à l'ENSEIRB-MATMECA.
+Ce dépôt est maintenu par **Yahya**, étudiant en cycle ingénieur à l'ENSEIRB-MATMECA.
 
 ---
 
